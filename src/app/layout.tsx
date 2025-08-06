@@ -36,7 +36,7 @@ export default function RootLayout({
             <main className="flex-1">{children}</main>
             <Footer />
           </div>
-           <Sidebar>
+           <Sidebar side="right">
             <SidebarContent className="flex flex-col">
               <SidebarHeader>
                  <div className="flex items-center gap-2">
