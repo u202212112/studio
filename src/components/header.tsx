@@ -45,14 +45,14 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link href="/profile" className="hidden md:block">
-            <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" asChild>
+            <Link href="/profile" className="hidden md:block">
               <User className="h-5 w-5" />
               <span className="sr-only">Profile</span>
-            </Button>
-          </Link>
+            </Link>
+          </Button>
           
-          <SidebarTrigger className="hidden md:flex" asChild>
+          <SidebarTrigger asChild>
             <Button variant="ghost" size="icon">
               <Bot className="h-5 w-5" />
               <span className="sr-only">Toggle Assistant</span>
@@ -90,11 +90,9 @@ export function Header() {
                     </Link>
                   ))}
                    <Separator />
-                   <SidebarTrigger asChild>
-                      <Button variant="ghost" className="justify-start text-lg text-foreground/60" onClick={() => setIsSheetOpen(false)}>
-                        <Bot className="mr-2 h-5 w-5" />
-                        Aura Assistant
-                      </Button>
+                   <SidebarTrigger className="justify-start text-lg text-foreground/60" onClick={() => setIsSheetOpen(false)}>
+                      <Bot className="mr-2 h-5 w-5" />
+                      Aura Assistant
                   </SidebarTrigger>
                 </div>
               </div>
