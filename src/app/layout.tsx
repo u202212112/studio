@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from "@/components/ui/toaster"
-import { SidebarProvider, Sidebar, SidebarTrigger, SidebarContent, SidebarHeader, SidebarFooter } from '@/components/ui/sidebar';
+import { SidebarProvider, Sidebar, SidebarContent, SidebarHeader, SidebarFooter } from '@/components/ui/sidebar';
 import { ChatAssistant } from '@/components/chat-assistant';
 import { Bot } from 'lucide-react';
 
@@ -54,11 +54,6 @@ export default function RootLayout({
               </SidebarFooter>
             </SidebarContent>
           </Sidebar>
-          <div className="fixed bottom-4 right-4 z-50">
-            <SidebarTrigger className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full w-14 h-14 shadow-lg">
-              <Bot className="w-6 h-6" />
-            </SidebarTrigger>
-          </div>
         </SidebarProvider>
         <Toaster />
       </body>

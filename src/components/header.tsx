@@ -2,12 +2,14 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Coffee, Menu, User } from 'lucide-react';
+import { Bot, Coffee, Menu, User } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 import React from 'react';
+import { SidebarTrigger } from '@/components/ui/sidebar';
+import { Separator } from '@/components/ui/separator';
 
 const mainNavLinks = [
   { href: '/', label: 'Home' },
@@ -42,13 +44,21 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <Link href="/profile" className="hidden md:block">
             <Button variant="ghost" size="icon">
               <User className="h-5 w-5" />
               <span className="sr-only">Profile</span>
             </Button>
           </Link>
+          
+          <SidebarTrigger className="hidden md:flex" asChild>
+            <Button variant="ghost" size="icon">
+              <Bot className="h-5 w-5" />
+              <span className="sr-only">Toggle Assistant</span>
+            </Button>
+          </SidebarTrigger>
+
 
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
@@ -79,6 +89,13 @@ export function Header() {
                       {link.label}
                     </Link>
                   ))}
+                   <Separator />
+                   <SidebarTrigger asChild>
+                      <Button variant="ghost" className="justify-start text-lg text-foreground/60" onClick={() => setIsSheetOpen(false)}>
+                        <Bot className="mr-2 h-5 w-5" />
+                        Aura Assistant
+                      </Button>
+                  </SidebarTrigger>
                 </div>
               </div>
             </SheetContent>
