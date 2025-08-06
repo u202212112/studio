@@ -46,7 +46,7 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="icon" asChild>
-            <Link href="/profile" className="hidden md:block">
+            <Link href="/profile" className="hidden md:flex items-center justify-center">
               <User className="h-5 w-5" />
               <span className="sr-only">Profile</span>
             </Link>
@@ -89,7 +89,7 @@ export function Header() {
                    <Separator />
                    <SidebarTrigger
                       variant="ghost"
-                      className="justify-start text-lg text-foreground/60" 
+                      className="justify-start text-lg text-foreground/60"
                       onClick={() => setIsSheetOpen(false)}
                     >
                       <Bot className="mr-2 h-5 w-5" />
