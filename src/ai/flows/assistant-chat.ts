@@ -7,7 +7,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import { ChatInputSchema, ChatOutputSchema, type ChatInput, type ChatOutput } from '@/ai/types';
+import { ChatInputSchema, type ChatInput, ChatOutputSchema, type ChatOutput } from '@/ai/types';
 
 export async function chat(input: ChatInput): Promise<ChatOutput> {
   return chatFlow(input);

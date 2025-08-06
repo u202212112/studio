@@ -7,7 +7,7 @@
  */
 
 import {ai} from '@/ai/genkit';
-import { SuggestDrinkPairingInputSchema, SuggestDrinkPairingOutputSchema, type SuggestDrinkPairingInput, type SuggestDrinkPairingOutput } from '@/ai/types';
+import { SuggestDrinkPairingInputSchema, type SuggestDrinkPairingInput, SuggestDrinkPairingOutputSchema, type SuggestDrinkPairingOutput } from '@/ai/types';
 
 export async function suggestDrinkPairing(input: SuggestDrinkPairingInput): Promise<SuggestDrinkPairingOutput> {
   return suggestDrinkPairingFlow(input);

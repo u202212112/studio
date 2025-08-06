@@ -1,10 +1,6 @@
 import {z} from 'genkit';
 
-/**
- * @fileOverview Schemas and types for AI flows.
- */
-
-// Schema for assistant-chat flow
+// Schemas for assistant-chat flow
 export const ChatInputSchema = z.object({
   history: z.array(z.object({
     role: z.enum(['user', 'model']),
@@ -20,7 +16,7 @@ export const ChatOutputSchema = z.object({
 export type ChatOutput = z.infer<typeof ChatOutputSchema>;
 
 
-// Schema for drink-pairing-suggestion flow
+// Schemas for drink-pairing-suggestion flow
 export const SuggestDrinkPairingInputSchema = z.object({
   previousOrders: z
     .string()
