@@ -1,15 +1,23 @@
-'use client';
-
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { getProductById } from '@/lib/data';
-import { Button } from '@/components/ui/button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Label } from '@/components/ui/label';
+import { getProductById, getProducts } from '@/lib/data';
 import { Separator } from '@/components/ui/separator';
+import { ProductInteractions } from '@/components/product-interactions';
 
-export default function ProductDetailPage({ params }: { params: { id: string } }) {
-  const product = getProductById(params.id);
+export async function generateStaticParams() {
+  const products = getProducts();
+  return products.map((product) => ({
+    id: product.id,
+  }));
+}
+
+export default async function ProductDetailPage({ 
+  params 
+}: { 
+  params: Promise<{ id: string }> 
+}) {
+  const { id } = await params;
+  const product = getProductById(id);
 
   if (!product) {
     notFound();
@@ -40,25 +48,7 @@ export default function ProductDetailPage({ params }: { params: { id: string } }
             {product.description}
           </p>
 
-          <div className="space-y-4">
-            <h3 className="text-lg font-medium">Size</h3>
-            <RadioGroup defaultValue="medium" className="flex gap-4">
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="small" id="small" />
-                <Label htmlFor="small">Small</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="medium" id="medium" />
-                <Label htmlFor="medium">Medium</Label>
-              </div>
-              <div className="flex items-center space-x-2">
-                <RadioGroupItem value="large" id="large" />
-                <Label htmlFor="large">Large</Label>
-              </div>
-            </RadioGroup>
-          </div>
-          
-          <Button size="lg" className="w-full mt-4">Add to Cart</Button>
+          <ProductInteractions />
         </div>
       </div>
     </div>

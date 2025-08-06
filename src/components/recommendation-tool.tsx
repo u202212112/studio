@@ -37,7 +37,18 @@ export function RecommendationTool() {
     setIsLoading(true);
     setResult(null);
     try {
+      // For GitHub Pages deployment, AI is temporarily disabled
+      // You can enable this when deploying to a server that supports server actions
+      /*
       const response = await suggestDrinkPairing(data);
+      setResult(response);
+      */
+      
+      // Temporary placeholder response for static deployment
+      const response: SuggestDrinkPairingOutput = {
+        suggestedPairing: "AI recommendations are temporarily disabled in the static version. Please visit our live server for personalized drink suggestions based on your preferences.",
+        reason: "This is a placeholder message. The AI features will be available when deployed to a server environment."
+      };
       setResult(response);
     } catch (error) {
       console.error('Failed to get suggestion:', error);

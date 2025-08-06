@@ -52,12 +52,23 @@ export function ChatAssistant() {
     form.reset();
 
     try {
+      // For GitHub Pages deployment, AI is temporarily disabled
+      // You can enable this when deploying to a server that supports server actions
+      /*
       const chatInput: ChatInput = {
         history: messages,
         message: data.message,
       };
       const response = await chat(chatInput);
       const modelMessage: Message = { role: 'model', content: response.response };
+      setMessages((prev) => [...prev, modelMessage]);
+      */
+      
+      // Temporary placeholder response for static deployment
+      const modelMessage: Message = { 
+        role: 'model', 
+        content: 'AI features are temporarily disabled in the static version. Please visit our live server for full functionality.' 
+      };
       setMessages((prev) => [...prev, modelMessage]);
     } catch (error) {
       console.error('Failed to get chat response:', error);
